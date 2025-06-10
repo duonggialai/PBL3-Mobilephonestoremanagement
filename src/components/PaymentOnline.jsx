@@ -57,6 +57,7 @@ export default function PaymentOnline() {
 
       if (result.status === 'OK' && result.url) {
         window.location.href = result.url; 
+        console.log('Redirecting to payment URL:', result.url);
       } else {
         setError('Không lấy được URL thanh toán');
       }

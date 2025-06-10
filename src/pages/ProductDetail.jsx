@@ -19,23 +19,22 @@ const ProductDetail = () => {
   const [product, setProduct] = useState(null);
   const [supplier, setSupplier] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const [mainImage, setMainImage] = useState('');  // ảnh chính để thay đổi khi click ảnh phụ
+  const [mainImage, setMainImage] = useState('');  
 
-  // Lấy thông tin sản phẩm
+  
   useEffect(() => {
     if (!id) return;
     (async () => {
       try {
         const res = await productServices.getProductById(id);
         setProduct(res);
-        setMainImage(res.main_image_url);  // đặt ảnh chính mặc định
+        setMainImage(res.main_image_url);  
       } catch (err) {
         console.error('Lỗi tải sản phẩm:', err);
       }
     })();
   }, [id]);
 
-  // Lấy thông tin nhà cung cấp
   useEffect(() => {
     if (product?.supplierid) {
       (async () => {
@@ -49,7 +48,7 @@ const ProductDetail = () => {
     }
   }, [product]);
 
-  // Lấy ảnh phụ sản phẩm
+
   useEffect(() => {
     if (!id) return;
     (async () => {

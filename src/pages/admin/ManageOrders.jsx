@@ -65,6 +65,35 @@ const ManageOrders = () => {
   return (
     <div className="manage-orders">
       <h2>Quản lý đơn hàng</h2>
+       {selectedOrder && (
+        <div className="order-details">
+          <h3>Chi tiết đơn hàng #{selectedOrder.id}</h3>
+          <p>
+            <strong>Khách hàng:</strong> {selectedOrder.user?.fullname}
+          </p>
+          <p>
+            <strong>Địa chỉ giao hàng:</strong> {selectedOrder.shippingaddress}
+          </p>
+          <p>
+            <strong>Phương thức thanh toán:</strong> {selectedOrder.paymentmethod}
+          </p>
+          <p>
+            <strong>Tổng tiền:</strong> {selectedOrder.totalamount.toLocaleString()}₫
+          </p>
+          <h4>Sản phẩm:</h4>
+          <ul>
+            {selectedOrder.details?.map((item) => (
+              <li key={item.id}>
+                {item.product?.name} - SL: {item.quantity} - Giá:{" "}
+                {item.price.toLocaleString()}₫
+              </li>
+            ))}
+          </ul>
+          <button className="close-btn" onClick={() => setSelectedOrder(null)}>
+            Đóng
+          </button>
+        </div>
+      )}
       <div className="filter-group">
         <div>
           <label>Từ ngày:</label>
@@ -157,35 +186,7 @@ const ManageOrders = () => {
       </table>
 
     
-      {selectedOrder && (
-        <div className="order-details">
-          <h3>Chi tiết đơn hàng #{selectedOrder.id}</h3>
-          <p>
-            <strong>Khách hàng:</strong> {selectedOrder.user?.fullname}
-          </p>
-          <p>
-            <strong>Địa chỉ giao hàng:</strong> {selectedOrder.shippingaddress}
-          </p>
-          <p>
-            <strong>Phương thức thanh toán:</strong> {selectedOrder.paymentmethod}
-          </p>
-          <p>
-            <strong>Tổng tiền:</strong> {selectedOrder.totalamount.toLocaleString()}₫
-          </p>
-          <h4>Sản phẩm:</h4>
-          <ul>
-            {selectedOrder.details?.map((item) => (
-              <li key={item.id}>
-                {item.product?.name} - SL: {item.quantity} - Giá:{" "}
-                {item.price.toLocaleString()}₫
-              </li>
-            ))}
-          </ul>
-          <button className="close-btn" onClick={() => setSelectedOrder(null)}>
-            Đóng
-          </button>
-        </div>
-      )}
+     
     </div>
   );
 };

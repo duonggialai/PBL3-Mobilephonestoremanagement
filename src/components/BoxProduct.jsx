@@ -34,7 +34,7 @@ const BoxProduct = ({ product }) => {
       navigate('/login');
       return;
     }
-    console.log(product.id);
+    // console.log(product.id);
 
     dispatch(addProductToCart({ productId: product.id, quantity: 1, token }));
   };

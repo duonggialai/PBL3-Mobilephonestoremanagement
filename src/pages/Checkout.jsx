@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { resetCheckout } from '../redux-toolkit/checkoutSlice';
 import orderService from '../services/orderService';
 import '../styles/Checkout.css';
+import Swal from 'sweetalert2';
 
 const PAYMENT_METHODS = [
   { label: 'Thanh toán khi nhận hàng (COD)', value: 'COD' },
@@ -72,15 +73,27 @@ const Checkout = () => {
     
       navigate(`/payment/${orderId}`);
     } else {
-      alert('Đặt hàng thành công!');
-      setAddress('');
-      setPaymentMethod('COD');
-      dispatch(resetCheckout());
-      navigate('/');
+        Swal.fire({
+        title: 'Đặt hàng thành công!',
+        text: 'Cảm ơn bạn đã đặt hàng.',
+        icon: 'success',
+        confirmButtonText: 'Về trang chủ'
+      }).then(() => {
+        setAddress('');
+        setPaymentMethod('COD');
+        dispatch(resetCheckout());
+        navigate('/');
+      });
     }
     } catch (error) {
-      console.error('Lỗi khi đặt hàng:', error);
-      alert('Đặt hàng thất bại!');
+      // console.error('Lỗi khi đặt hàng:', error);
+      // alert('Đặt hàng thất bại!');
+       Swal.fire({
+          title: 'Đặt hàng thất bại!',
+          text: 'Có lỗi xảy ra khi đặt hàng. Vui lòng thử lại.',
+          icon: 'error',
+          confirmButtonText: 'OK'
+        });
     } finally {
       setLoading(false);
     }

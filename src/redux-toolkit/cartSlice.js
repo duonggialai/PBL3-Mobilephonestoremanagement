@@ -61,12 +61,17 @@ const cartsSlice = createSlice({
       })
 
       .addCase(addProductToCart.fulfilled, (state, action) => {
-        const newItem = action.payload;
+          // console.log('hehe payload:', action.payload);
+        const newItem = action.payload.result;
         const existingItem = state.carts.find(item => item.id === newItem.id);
         if (existingItem) {
           existingItem.quantity += newItem.quantity;
         } else {
-          state.carts.push(newItem);
+         state.carts.push({
+              id: newItem.product.id,
+              ...newItem.product,
+              quantity: newItem.quantity,
+    });
         }
       })
  
