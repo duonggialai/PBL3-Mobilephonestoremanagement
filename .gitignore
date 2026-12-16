@@ -1,24 +1,21 @@
-# Logs
-logs
+# Private configuration and dataset
+.env
+.env.*
+!.env.example
+/BE/database/
+/ANH01/
+
+# Dependencies and generated files
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/target/
+**/build/
+
+# Logs and local tools
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+**/.idea/
+**/.vscode/
+*.iml
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
